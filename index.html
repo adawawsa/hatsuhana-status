@@ -3,8 +3,33 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="refresh" content="120">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
 <title>はつ花 待ち状況（整理券179番）</title>
+<script>
+(function () {
+  var base = location.href.split('?')[0].split('#')[0];
+  function refresh() {
+    fetch(base + '?v=' + Date.now(), { cache: 'no-store' })
+      .then(function (r) { return r.text(); })
+      .then(function (html) {
+        var doc = new DOMParser().parseFromString(html, 'text/html');
+        var newCard = doc.querySelector('.card');
+        var newFoot = doc.querySelector('.foot');
+        var curFoot = document.querySelector('.foot');
+        if (newCard && curFoot && newFoot && newFoot.textContent !== curFoot.textContent) {
+          document.querySelector('.card').replaceWith(newCard);
+          curFoot.replaceWith(newFoot);
+        }
+      })
+      .catch(function () {});
+  }
+  setInterval(refresh, 60000);
+  document.addEventListener('visibilitychange', function () {
+    if (!document.hidden) refresh();
+  });
+})();
+</script>
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body { font-family: -apple-system, "Hiragino Sans", "Noto Sans JP", sans-serif; background: #f6f3ec; color: #26221c; padding: 20px 16px 32px; }
@@ -66,7 +91,7 @@
       <div><div class="k">直近ペース</div><div class="v">約3.0分/組</div></div>
       <div><div class="k">あと20組まで</div><div class="v">約48分</div></div>
     </div>
-    <p class="note">待ち行列は一定速度では進みません（席の回転は波状、後半は離脱で加速、5名席は空きにくい）。予測は幅で見てください。5分ごとに自動更新されます（ページは2分ごとに再読み込み）。</p>
+    <p class="note">待ち行列は一定速度では進みません（席の回転は波状、後半は離脱で加速、5名席は空きにくい）。予測は幅で見てください。5分ごとに自動更新されます（ページは1分ごとに最新を取得）。</p>
   </div>
   <p class="foot">最終更新: 2026-12-31 13:40（JST）</p>
 </body>
